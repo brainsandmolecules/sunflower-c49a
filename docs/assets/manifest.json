@@ -1,0 +1,77 @@
+{
+  "title": "Breaking the 3-Sunflower Capacity World Record",
+  "constant_id": "49a",
+  "generated_at": "2026-12-20",
+  "benchmarks": [
+    {
+      "id": "abbott1973",
+      "name": "Abbott\u2013Hanson (1973)",
+      "rate": 1.551,
+      "rate_str": "1.551",
+      "category": "historical"
+    },
+    {
+      "id": "degkm2021",
+      "name": "Deuber\u2013Erd\u0151s\u2013Gunderson\u2013Kostochka\u2013Meyer (2021)",
+      "rate": 1.5588,
+      "rate_str": "1.5588",
+      "category": "historical"
+    },
+    {
+      "id": "code_md",
+      "name": "Gupta (code.md target)",
+      "rate": 1.570593862443117,
+      "rate_str": "1.570593862443117",
+      "category": "target"
+    },
+    {
+      "id": "kawane",
+      "name": "KawaneC492026b",
+      "rate": 1.570659483828804,
+      "rate_str": "1.570659483828804",
+      "category": "literature"
+    },
+    {
+      "id": "uyar",
+      "name": "Ali Uyar (Dec 15, 2026, Lean 4)",
+      "rate": 1.57073277,
+      "rate_str": "1.57073277",
+      "category": "literature"
+    },
+    {
+      "id": "trophy1",
+      "name": "Trophy #1: Clean-Room Erasure (Ours)",
+      "rate": 1.57075037,
+      "rate_str": "1.57075037",
+      "category": "trophy1"
+    },
+    {
+      "id": "tir_live",
+      "name": "Tir2026-49a-v2 (Dec 19 World Record)",
+      "rate": 1.5716898072183876,
+      "rate_str": "1.571689807218387522",
+      "category": "live_record"
+    },
+    {
+      "id": "trophy2",
+      "name": "Trophy #2: 26-State Automaton (Ours)",
+      "rate": 1.5716898544700801,
+      "rate_str": "1.571689854470080128",
+      "category": "trophy2"
+    }
+  ],
+  "upper_bound_naslund_sawin": 1.8898815748,
+  "trophy1": {
+    "exact": "157075037/100000000",
+    "float": 1.57075037,
+    "sha256": "c46a480000b3a5911d264334d8da939210078a507a9ea17faf79f2f0603867a4"
+  },
+  "trophy2": {
+    "exact": "1571689854470080128/1000000000000000000",
+    "float": 1.5716898544700801,
+    "states": 26,
+    "edges": 218,
+    "words": 8605,
+    "sha256": "b1909dfa87fa2ed53f7eabe9f037c606b2f4ce639d6233a8554021aee09afa23"
+  }
+}

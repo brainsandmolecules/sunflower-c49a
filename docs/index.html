@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Breaking the 3-Sunflower World Record — An Interactive First-Principles Explainer</title>
+
+  <!-- Authentic TeX Computer Modern Serif + Inter + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://cdn.jsdelivr.net/npm/@fontsource/cmu-serif@5.0.8/index.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX 0.16.11 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <link rel="stylesheet" href="./css/manim.css" />
+</head>
+<body>
+  <div id="top-progress" class="top-progress"></div>
+
+  <!-- Fixed Desktop Chapter Rail -->
+  <aside class="chapter-rail" aria-label="Chapter Navigation">
+    <div class="rail-title">Constant 49a</div>
+    <nav>
+      <a href="#prologue" class="active">Prologue · Two Trophies</a>
+      <a href="#ch0">0 · Play the Puzzle</a>
+      <a href="#ch1">1 · The Exponential Wall</a>
+      <a href="#ch2">2 · Trophy #1: Clean-Room</a>
+      <a href="#ch3">3 · 26-State Memory</a>
+      <a href="#ch4">4 · Our Two Breakthroughs</a>
+      <a href="#ch5">5 · Live 26-State X-Ray</a>
+      <a href="#ch6">6 · Zero-Trust Proof</a>
+    </nav>
+  </aside>
+
+  <main class="essay-shell">
+
+    <!-- ================================================================
+         PROLOGUE: GROUND-FLOOR HOOK & TWO TROPHIES
+         ================================================================ -->
+    <section id="prologue" class="chapter">
+      <div class="prose">
+        <div class="kicker">An Interactive First-Principles Visual Essay · Erdős–Szemerédi Constant 49a</div>
+        <h1>How Many Cards Can You Hold Without Growing a Sunflower?</h1>
+        <p class="hero-subtitle">
+          Imagine a deck of cards where each card carries a subset of colored symbols. You want the biggest hand possible, with one deceptively simple rule: <strong>no three cards may form a 3-sunflower</strong>. For fifty years, mathematicians have hunted for the exact exponential speed limit of this game—and our search just earned <strong>two independently verified trophies</strong>, including breaking the live December 19, 2026 world record.
+        </p>
+      </div>
+
+      <div class="stage-card">
+        <div class="stage-canvas-wrap">
+          <canvas id="canvas-hero" height="220"></canvas>
+        </div>
+      </div>
+
+      <div class="trophy-grid">
+        <div class="trophy-card t1">
+          <div class="trophy-tag">Trophy #1 · 100% Clean-Room From Scratch</div>
+          <div class="trophy-num">1.57075037</div>
+          <p class="trophy-desc">
+            Built with <strong>zero external data</strong> using our Blow-Up Weighted Erasure construction. Strictly beats the workspace target (<code>1.57059386</code>), Kawane (<code>1.57065948</code>), and Ali Uyar's Dec 15 Lean 4 record (<code>1.57073277</code>).
+          </p>
+        </div>
+        <div class="trophy-card t2">
+          <div class="trophy-tag">Trophy #2 · New Live World Record (Dec 2026)</div>
+          <div class="trophy-num">1.571689854470080128</div>
+          <p class="trophy-desc">
+            Expands the public 15-bit Kirschenman–Du automaton lineage from <strong>21 → 26 states</strong> and <strong>7,292 → 8,605 words</strong>, strictly beating the live Dec 19 world record <code>Tir2026-49a-v2</code> (<code>1.571689807218387522</code>) by <code>+4.725×10⁻⁸</code>.
+          </p>
+        </div>
+      </div>
+
+      <div class="prose">
+        <p>
+          Why do we have <em>two</em> trophies instead of one? And how do you prove an infinite exponential lower bound—with zero floating-point rounding—for a puzzle whose search space explodes faster than the number of atoms in the universe?
+        </p>
+        <p>
+          Forget the jargon for a minute. Let's start on the ground floor by playing the game on just 4 symbols.
+        </p>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CHAPTER 0: PLAY THE PUZZLE
+         ================================================================ -->
+    <section id="ch0" class="chapter">
+      <div class="prose">
+        <div class="kicker">Chapter 0 · Play the Puzzle</div>
+        <h2>What Is a 3-Sunflower, Really?</h2>
+        <p>
+          Take four colored symbols: <span class="c-blue">A</span>, <span class="c-gold">B</span>, <span class="c-teal">C</span>, and <span class="c-purple">D</span>. Every card in our deck simply picks a subset of those symbols—giving $2^4 = 16$ possible cards, from the blank card $\emptyset$ to the full card $\{A,B,C,D\}$.
+        </p>
+        <p>
+          Three cards form a <span class="c-red">3-sunflower</span> whenever every pair of them overlaps on the <strong>exact same</strong> <span class="c-yellow">shared core</span>—meaning whatever symbols sit outside that core belong to only <em>one</em> of the three cards, like three disjoint flower petals around a single yellow center. Your goal: pack as many cards into your hand as possible without accidentally completing a single 3-sunflower.
+        </p>
+      </div>
+
+      <div class="try-prompt">
+        <strong>Try this:</strong> Click cards below to pack them into your <span class="c-green">valid hand</span> and try to reach the exact optimum (<strong>8 cards</strong> on 4 symbols). Watch what lights up in <span class="c-red">coral red</span> and <span class="c-yellow">yellow</span> the instant you accidentally create a 3-sunflower!
+      </div>
+
+      <div class="stage-card">
+        <div class="stage-canvas-wrap">
+          <canvas id="canvas-sunflower-game" height="390"></canvas>
+        </div>
+        <div class="control-bar">
+          <div class="pill-group">
+            <button id="btn-ch0-n3" class="pill" data-mode="n3">3 Symbols (8 Cards)</button>
+            <button id="btn-ch0-n4" class="pill active" data-mode="n4">4 Symbols (16 Cards)</button>
+            <button id="btn-ch0-opt" class="pill green">Show Optimal Hand</button>
+            <button id="btn-ch0-clear" class="pill">Clear Hand</button>
+          </div>
+          <div id="readout-ch0" class="readout">Loading...</div>
+        </div>
+      </div>
+
+      <details class="pause-ponder">
+        <summary>Pause and ponder: Why do the three cards ∅, {A}, and {B} secretly count as a 3-sunflower?</summary>
+        <div class="ponder-body">
+          <p>
+            Check all three pairwise overlaps: $\emptyset \cap \{A\} = \emptyset$, $\emptyset \cap \{B\} = \emptyset$, and $\{A\} \cap \{B\} = \emptyset$. All three pairs share the exact same <span class="c-yellow">core</span> (the empty set $\emptyset$!), while the remaining petals ($\emptyset$, $\{A\}$, $\{B\}$) never collide.
+          </p>
+          <p>
+            Even cleaner in binary: write each card as a row of $0$s and $1$s. Three cards form a <span class="c-red">3-sunflower</span> if and only if <strong>no vertical column contains two <code>1</code>s and one <code>0</code></strong>! Every column must be <code>000</code>, <code>001</code>, <code>010</code>, <code>100</code>, or <code>111</code>. Remember that forbidden-column trick—it is the engine behind the entire world record.
+          </p>
+        </div>
+      </details>
+
+      <div class="prose">
+        <div class="historical-lens">
+          <div class="lens-header">
+            <span>Historical Lens · The Erdős–Szemerédi Capacity Problem</span>
+            <span class="lens-cite">Erdős &amp; Szemerédi (1978) · Naslund &amp; Sawin (2017)</span>
+          </div>
+          <p>
+            Paul Erdős and Endre Szemerédi asked how big the largest 3-sunflower-free family $f(n)$ can be on an $n$-element ground set. Because you can always combine independent families, the growth rate converges to a single fundamental constant $\mu_3 = \lim_{n \to \infty} f(n)^{1/n}$—cataloged as <strong>Constant 49a</strong> in Terence Tao's <em>Optimization Problems</em> repository. In 2017, Eric Naslund and Will Sawin used the polynomial slice-rank method to prove $\mu_3 \le 1.88988$, while constructive lower bounds have slowly crept up from $1.551$ toward $1.5717$.
+          </p>
+        </div>
+      </div>
+
+      <details class="math-drawer">
+        <summary>For the curious: the exact bitwise definition of a 3-sunflower-free family</summary>
+        <div class="equation-box">
+          $$ \textcolor{#58C4DD}{A} \cap \textcolor{#F0AC5F}{B} = \textcolor{#58C4DD}{A} \cap \textcolor{#5CD0B3}{C} = \textcolor{#F0AC5F}{B} \cap \textcolor{#5CD0B3}{C} = \textcolor{#F7D96F}{K} \quad \Longleftrightarrow \quad \text{no bit position has } \textcolor{#FC6255}{(1,1,0)}, \textcolor{#FC6255}{(1,0,1)}, \text{ or } \textcolor{#FC6255}{(0,1,1)} $$
+        </div>
+        <ul class="eq-legend">
+          <li><span class="c-blue">$A$</span>, <span class="c-gold">$B$</span>, <span class="c-teal">$C$</span> — any three distinct subsets (binary cards) in the family.</li>
+          <li><span class="c-yellow">$K$</span> — the shared core (bits where all three cards have <code>1</code>).</li>
+          <li><span class="c-red">$(1,1,0)$</span> — the exact "two-out-of-three" bit pattern that <em>breaks</em> a sunflower and keeps a triple safe.</li>
+        </ul>
+      </details>
+
+      <p class="bridge-q">
+        Finding the best hand on 4 symbols takes a second. But mathematicians care about the exponential base $\mu_3$ as $n \to \infty$—and why would anyone celebrate nudging a constant from <code>1.57059</code> to <code>1.57169</code>?
+      </p>
+    </section>
+
+    <!-- ================================================================
+         CHAPTER 1: THE EXPONENTIAL RACE
+         ================================================================ -->
+    <section id="ch1" class="chapter">
+      <div class="prose">
+        <div class="kicker">Chapter 1 · The Exponential Wall</div>
+        <h2>Why Tiny Decimals Become Cosmic Multipliers</h2>
+        <p>
+          At first glance, beating <code>1.57059</code> with <code>1.57169</code>—or beating <code>1.571689807</code> with <code>1.571689854</code>—looks microscopic. That is human linear intuition fooling us. Because $\mu_3$ sits at the <strong>base of an exponent</strong>, the total number of valid cards scales like $\mu_3^n$.
+        </p>
+        <p>
+          When $n$ reaches a few thousand symbols, a difference in the fourth decimal place multiplies the number of valid cards by <strong>more than a thousandfold</strong>. Even better, you cannot prove $\mu_3$ by testing $n = 20$ or $n = 30$: brute-forcing just $n = 15$ already involves $2^{15} = 32{,}768$ candidate cards and $\binom{32768}{3} \approx 5.8$ <em>trillion</em> triples!
+        </p>
+      </div>
+
+      <div class="try-prompt">
+        <strong>Try this:</strong> Drag the <strong>Symbols ($n$)</strong> slider from <code>20</code> to <code>10,000</code> to watch the exponential gap explode, then switch to <strong>Record Timeline</strong> to see how our two trophies stack up against 53 years of Constant 49a benchmarks.
+      </div>
+
+      <div class="stage-card">
+        <div class="stage-canvas-wrap">
+          <canvas id="canvas-growth-race" height="370"></canvas>
+        </div>
+        <div class="control-bar">
+          <div class="pill-group">
+            <button id="btn-ch1-scale" class="pill active" data-mode="scale">Exponential Divergence</button>
+            <button id="btn-ch1-history" class="pill" data-mode="history">Record Timeline (Constant 49a)</button>
+          </div>
+          <div class="slider-wrap">
+            <span>Symbols:</span>
+            <input id="slider-ch1-n" type="range" min="20" max="10000" step="20" value="1000" />
+            <span id="val-ch1-n" class="readout">n = 1,000</span>
+          </div>
+          <div id="readout-ch1" class="readout">Loading...</div>
+        </div>
+      </div>
+
+      <details class="pause-ponder">
+        <summary>Pause and ponder: On 4 symbols we just packed 8 cards ($8^{1/4} \approx 1.682$)! Why can't we simply copy-paste that hand side-by-side to smash 1.57 instantly?</summary>
+        <div class="ponder-body">
+          <p>
+            Try it on even 1 symbol: $\{\emptyset, \{A\}\}$ has 2 cards ($2^{1/1} = 2$), yet copy-pasting it side-by-side gives $\{(\emptyset,\emptyset), (\emptyset,\{A\}), (\{A\},\emptyset), (\{A\},\{A\})\}$—and the first three cards immediately form a <span class="c-red">3-sunflower</span> with core $(\emptyset,\emptyset)$!
+          </p>
+          <p>
+            In general, whenever a hand contains one card nested inside another ($A \subset B$), copy-pasting creates the fatal triple $(A, A)$, $(A, B)$, and $(B, A)$, whose pairwise overlaps all equal $(A, A)$! To multiply tiles safely, every tile must also be a <strong>Sperner antichain</strong> (no card is a subset of another)—which collapses our 4-symbol hand from 8 cards down to just 4 ($4^{1/4} = 1.414$), and leaves independent blocks stuck well below $1.551$. To push past $1.57$, adjacent tiles must <strong>share a clever seam</strong>.
+          </p>
+        </div>
+      </details>
+
+      <details class="math-drawer">
+        <summary>For the curious: Sperner supermultiplicativity and the exact definition of Constant 49a</summary>
+        <div class="equation-box">
+          $$ \textcolor{#83C167}{\mu_3} \;=\; \lim_{n \to \infty} \textcolor{#58C4DD}{f(n)}^{1/\textcolor{#F0AC5F}{n}}, \qquad \textcolor{#F0AC5F}{g(n+m)} \;\ge\; \textcolor{#F0AC5F}{g(n)}\,\textcolor{#F0AC5F}{g(m)} \;\;\text{(for Sperner 3-SF families)} $$
+        </div>
+        <ul class="eq-legend">
+          <li><span class="c-blue">$f(n)$</span> — maximum number of 3-sunflower-free subsets of an $n$-element set; <span class="c-gold">$g(n)$</span> restricts to Sperner antichains (same asymptotic limit $\mu_3$ up to a polynomial factor!).</li>
+          <li><span class="c-green">$\mu_3$</span> — the asymptotic capacity (Constant 49a), currently trapped in $[1.571689854470, \; 1.8898815748]$.</li>
+        </ul>
+      </details>
+
+      <p class="bridge-q">
+        So brute force dies past $n \approx 15$, and independent tiles stall at $1.551$. How do we snap small tiles together across a seam—and how did a brand-new "hole-punching" trick earn us our 100% clean-room Trophy #1?
+      </p>
+    </section>
+
+    <!-- ================================================================
+         CHAPTER 2: TROPHY #1 — CLEAN-ROOM BLOW-UP WEIGHTED ERASURE
+         ================================================================ -->
+    <section id="ch2" class="chapter">
+      <div class="prose">
+        <div class="kicker gold">Chapter 2 · Trophy #1 (100% Clean-Room · 1.57075037)</div>
+        <h2>Snapping Lego Tiles Together—Then Punching Strategic Holes</h2>
+        <p>
+          Suppose every tile has a left boundary bit and a right boundary bit, and we enforce one simple rule at every seam: <strong>flip the bit across the glue</strong> (a tile ending in <code>0</code> can only connect to a tile starting in <code>1</code>, and vice versa). Think about three walks trying to form a 3-sunflower across the seam: if they hit the forbidden <code>(0,1,1)</code> pattern on the left side of the seam, flipping every bit turns it into <code>(1,0,0)</code>—which forces any sneaky sunflower to break!
+        </p>
+        <p>
+          Using this flipped-seam rule (called a <strong>DEGKM chain</strong>), we built a clean-room <strong>Inner Caterpillar</strong>: an 8-bit hub (27 sets) with two attached 11-bit Hadamard leaves (121 sets each). Alone, that caterpillar already hits <code>1.570076</code>. Then comes the magic twist behind <span class="c-gold">Trophy #1</span>:
+        </p>
+        <p>
+          Inspect the 10 interior bits of every leaf in our Hadamard family: <strong>every single pair of leaves overlaps in at least 2 ones</strong> (<code>0</code> disjoint pairs out of <code>7,260</code>!). Because no real leaf is ever empty or disjoint from another leaf, <strong>erasing a leaf to all zeros (<code>0000000000</code>)</strong> creates an unmistakable blank "hole" that can <em>never</em> form a 3-sunflower with two intact leaves! That lets us layer a <em>second</em> outer sunflower-free chain—our 12-bit Paley Hadamard <code>3-(12, 6, 2)</code> family (187 sets)—whose 0s pick which 1-out-of-$M$ leaves to erase!
+        </p>
+      </div>
+
+      <div class="try-prompt">
+        <strong>Try this:</strong> Drag the <strong>Blow-Up Factor ($M$)</strong> slider from <code>1</code> to <code>120</code> to watch the real exact rate curve climb past <code>code.md</code>, Kawane, and Ali Uyar, peaking at <strong><code>M = 61 → 1.57075037</code></strong>! Then switch to <strong>Step A: Complementary Seam</strong> to inspect the flipped glue and real 10-bit intersecting leaf traces.
+      </div>
+
+      <div class="stage-card">
+        <div class="stage-canvas-wrap">
+          <canvas id="canvas-trophy1-erasure" height="390"></canvas>
+        </div>
+        <div class="control-bar">
+          <div class="pill-group">
+            <button id="btn-ch2-seam" class="pill" data-mode="seam">Step A: Complementary Seam &amp; Leaves</button>
+            <button id="btn-ch2-blowup" class="pill gold active" data-mode="blowup">Step B: Punching Holes (Blow-Up Curve)</button>
+            <button id="btn-ch2-naive-seam" class="pill green" style="display:none;">Seam: Flipped Glue (Safe)</button>
+          </div>
+          <div class="slider-wrap">
+            <span>Blow-up:</span>
+            <input id="slider-ch2-M" type="range" min="1" max="120" step="1" value="61" />
+            <span id="val-ch2-M" class="readout">M = 61</span>
+          </div>
+          <div id="readout-ch2" class="readout">Loading...</div>
+        </div>
+      </div>
+
+      <details class="pause-ponder">
+        <summary>Pause and ponder: Why does blowing up each outer zero into 1-of-M choices (peaking at M = 61) beat M = 1?</summary>
+        <div class="ponder-body">
+          <p>
+            Erasing a leaf costs you a factor of $Q^{10} \approx 91.5$ valid leaf choices at that slot, so erasing leaves too often ($M = 1$) destroys more inner combinations than the outer chain adds!
+          </p>
+          <p>
+            By grouping $M$ leaves into a single bundle and letting an outer <code>0</code> choose <em>which one</em> of the $M$ leaves to erase, the effective "price tag" per outer <code>0</code> becomes $t = M / Q^{10}$. At <span class="c-gold">$M = 61$</span> ($t \approx 0.666$), the extra combinatorial freedom of picking 1-of-61 slots cleanly outweighs the erasure cost—giving our <strong>100% clean-room</strong> bound <code>1.57075037</code> with zero borrowed external data!
+          </p>
+        </div>
+      </details>
+
+      <div class="prose">
+        <div class="historical-lens">
+          <div class="lens-header">
+            <span>Historical Lens · Why Trophy #1 Matters Independently</span>
+            <span class="lens-cite">DEGKM (2021) · Uyar (Dec 15, 2026) · Our Clean-Room Discovery</span>
+          </div>
+          <p>
+            Every 2-state chain record up to mid-December 2026—including Gupta (<code>1.57059</code>), Kawane (<code>1.57066</code>), and Ali Uyar's Lean-4 verified <code>1.57073277</code>—relied on variations of 2-state chains or unblown erasures. Discovering that our Paley Hadamard <code>3-(12,6,2)</code> outer family maximizes the erasure efficiency $\Phi = \max_t \frac{\ln \mu_{\text{out}}(t)}{t} = 0.47090$ (beating Uyar's outer chain <code>0.45858</code>) let us smash through every standing 2-state record completely from scratch.
+          </p>
+        </div>
+      </div>
+
+      <details class="math-drawer">
+        <summary>For the curious: the three exact rational inequalities of the Blow-Up Weighted Erasure Theorem</summary>
+        <div class="equation-box">
+          $$ \textcolor{#5CD0B3}{t}\,\textcolor{#F0AC5F}{Q}^{\textcolor{#58C4DD}{s_{\text{in}}}} \le \textcolor{#F7D96F}{M}, \qquad \textcolor{#F0AC5F}{Q}^{\textcolor{#58C4DD}{b_{\text{in}}}} \le \textcolor{#9A72AC}{R}\,\textcolor{#83C167}{L}, \qquad \textcolor{#9A72AC}{R}^{\textcolor{#F7D96F}{M}\,\textcolor{#58C4DD}{d_{\text{out}}}} < \textcolor{#83C167}{B}^{\textcolor{#58C4DD}{r_{\text{in}}}} $$
+        </div>
+        <ul class="eq-legend">
+          <li><span class="c-gold">$Q = 157075037/10^8$</span> — exact proven asymptotic lower bound (Trophy #1).</li>
+          <li><span class="c-blue">$b_{\text{in}}=24, r_{\text{in}}=2, s_{\text{in}}=10, d_{\text{out}}=10$</span> — inner tile bits, 2 intersecting 10-bit leaves, and 10 outer interior bits.</li>
+          <li><span class="c-green">$L, B$</span> — exact rational Collatz–Wielandt lower bounds on the inner and $t$-weighted outer $2\times 2$ transfer matrices.</li>
+          <li><span class="c-yellow">$M = 61$</span> &amp; <span class="c-teal">$t$</span> — blow-up multiplier and rational hole weight ($t \approx 0.666$).</li>
+        </ul>
+      </details>
+
+      <p class="bridge-q">
+        Trophy #1 beats every 2-state chain paper completely clean-room. But look at the seam between tiles: it only passes <strong>1 bit of memory</strong> (<code>0</code> or <code>1</code>). What happens if we replace a 2-state coin flip with a 26-state memory machine?
+      </p>
+    </section>
+
+    <!-- ================================================================
+         CHAPTER 3: FROM 2-BIT SEAMS TO 26-STATE MEMORY
+         ================================================================ -->
+    <section id="ch3" class="chapter">
+      <div class="prose">
+        <div class="kicker">Chapter 3 · Multi-State Automaton Memory</div>
+        <h2>Giving the Seam 26 Secret Moods</h2>
+        <p>
+          In Chapter 2, each tile only knew whether its neighbor ended in state <code>0</code> or state <code>1</code>. That is like playing chess while forgetting everything except whether the last move was white or black.
+        </p>
+        <p>
+          The leap that pushed Constant 49a from <code>1.5707</code> up to <code>1.5716898</code> (introduced by Kirschenman and Du, and refined through Tiruviluamala's Dec 19, 2026 record) generalizes the 2-state chain into a <strong>directed finite-state automaton</strong>. Each step walks from state $i$ to state $a$ while emitting a 15-bit word $w \in E(i, a)$. Walks still start and end at core states $\{0, 1\}$, so the outer boundaries behave identically—but in between, walks can visit <strong>auxiliary memory states</strong> $2, 3, \dots, K-1$!
+        </p>
+        <p>
+          How do we guarantee that <em>no</em> three walks of length $L$ ever form a 3-sunflower? Imagine launching <strong>three colored walkers</strong> (<span class="c-blue">W1</span>, <span class="c-gold">W2</span>, <span class="c-teal">W3</span>) from a legal starting triple like <code>(0, 0, 1)</code>. Whenever all three walkers emit bit-compatible 15-bit words (no <code>011</code>/<code>101</code>/<code>110</code> column!), they step to a new state triple $(a_1, a_2, a_3)$. Collect every triple they can ever reach into a set <span class="c-green">$R$</span>. As long as they <strong>never hit the forbidden end triple <span class="c-red">$(0, 1, 1)$</span></strong> and <strong>never merge distinct paths onto the same state</strong>, every walk of every length $L$ is provably 3-sunflower-free!
+        </p>
+      </div>
+
+      <div class="try-prompt">
+        <strong>Try this:</strong> Watch the three walkers march step-by-step in <strong>Legal Automaton</strong> mode, then switch to <strong>Hits Forbidden (0,1,1)</strong> and <strong>Same-Destination Collision</strong> to see the exact two ways an invalid automaton gets caught!
+      </div>
+
+      <div class="stage-card">
+        <div class="stage-canvas-wrap">
+          <canvas id="canvas-automaton-walkers" height="370"></canvas>
+        </div>
+        <div class="control-bar">
+          <div class="pill-group">
+            <button id="btn-ch3-safe" class="pill green active" data-mode="safe">Legal Automaton (Stays in R)</button>
+            <button id="btn-ch3-forb" class="pill red" data-mode="forb">Hits Forbidden (0,1,1)</button>
+            <button id="btn-ch3-merge" class="pill red" data-mode="merge">Same-Destination Collision</button>
+          </div>
+          <div class="pill-group">
+            <button id="btn-ch3-step" class="pill">Step +1</button>
+            <button id="btn-ch3-play" class="pill">Pause</button>
+            <button id="btn-ch3-reset" class="pill">Reset</button>
+          </div>
+          <div id="readout-ch3" class="readout">Loading...</div>
+        </div>
+      </div>
+
+      <details class="pause-ponder">
+        <summary>Pause and ponder: Why is merging three distinct walks onto the exact same state (4, 4, 4) just as fatal as hitting (0, 1, 1)?</summary>
+        <div class="ponder-body">
+          <p>
+            Suppose three distinct, bit-compatible partial walks all land on state <code>4</code> at step $t$. From step $t$ onward, all three walkers could follow the <em>exact same suffix walk</em> all the way to state <code>0</code>!
+          </p>
+          <p>
+            Because identical suffix bits only ever produce <code>000</code> and <code>111</code> columns (both legal for a sunflower!), and the final boundary is <code>(0, 0, 0)</code> (also legal!), those three distinct walks would form a valid 3-sunflower! That is why <strong>same-destination injectivity</strong> forbids any compatible triple from merging onto $(a, a, a)$ unless all three walkers came from the same state <em>and</em> used the exact same word.
+          </p>
+        </div>
+      </details>
+
+      <details class="math-drawer">
+        <summary>For the curious: the automaton spectral radius formula (Perron–Frobenius)</summary>
+        <div class="equation-box">
+          $$ \textcolor{#58C4DD}{M}_{i,a} = |E(i, a)|, \qquad \textcolor{#83C167}{\mu_3} \;\ge\; \textcolor{#F0AC5F}{\rho}(\textcolor{#58C4DD}{M})^{1/\textcolor{#5CD0B3}{15}} $$
+        </div>
+        <ul class="eq-legend">
+          <li><span class="c-blue">$M_{i,a}$</span> — exact number of 15-bit words on the directed edge from state $i$ to state $a$.</li>
+          <li><span class="c-gold">$\rho(M)$</span> — largest eigenvalue (Perron root) of the $K \times K$ transition matrix $M$, measuring the exact branching factor per 15-bit step.</li>
+          <li><span class="c-teal">$15$</span> — bits emitted per step (for our 26-state champion, $\rho(M) \approx 882.069379 \implies 882.069379^{1/15} \approx 1.571689854470$).</li>
+        </ul>
+      </details>
+
+      <p class="bridge-q">
+        On December 19, 2026, <code>Tir2026-49a-v2</code> packed 21 states, 146 edges, and 7,292 words to set the world record at <code>1.571689807218387522</code>. It looked completely maxed out. But when we peered inside its state-triple graph, we spotted <strong>two massive hidden blind spots</strong>.
+      </p>
+    </section>
+
+    <!-- ================================================================
+         CHAPTER 4: OUR TWO BREAKTHROUGHS
+         ================================================================ -->
+    <section id="ch4" class="chapter">
+      <div class="prose">
+        <div class="kicker purple">Chapter 4 · How We Cracked the Live World Record</div>
+        <h2>Two Hidden Blind Spots Inside the Existing Record</h2>
+        <p>
+          <strong>Breakthrough A — The 473-Triple Asymmetry (<span class="c-green">$R$</span> vs. <span class="c-purple">$R_{\max}$</span>):</strong> On 21 states, there are $\binom{23}{3} = 1{,}771$ unordered state triples. If you work backward from the forbidden end triple <span class="c-red">$(0, 1, 1)$</span>, you find that <code>711</code> triples are unsafe and <span class="c-purple"><code>1,060</code> triples are backward-safe ($R_{\max}$)</span>. Yet if you run forward from the start triples, only <span class="c-green"><code>587</code> triples are ever actually reached ($R$)</span>!
+        </p>
+        <p>
+          Conservative solvers require every triple in $R_{\max}$ to map into $R_{\max}$—wasting effort protecting <strong>473 ghost triples that no walk can ever reach</strong>! The exact asymmetric condition only requires <em>reachable</em> triples in <span class="c-green">$R$</span> to land inside <span class="c-purple">$R_{\max}$</span>. Switching to an exact Numba 32,768-word $(R \to R_{\max})$ screen immediately harvested <strong>+115 free words across 19 edges in 61 seconds</strong>—breaking the live Dec 19 world record before we even added a single new state!
+        </p>
+        <p>
+          <strong>Breakthrough B — The Low-Popcount Secret:</strong> Inspecting the core edges <code>(0→0, 0→1, 1→0, 1→1)</code> reveals 1,754 dense words with <strong>8 to 11 ones</strong> out of 15. Yet <em>every</em> giant auxiliary hub in the machine runs on a tiny handful of ultra-sparse <strong>0-to-4-bit bottleneck words</strong> (like state <code>8</code>'s single 4-bit exit word <code>7424</code> supporting 555 incoming words!). Why? Because two dense 9-bit core words $(w_2, w_3)$ almost always share 5–6 ones, so $(w_2 \cap w_3) \subseteq w$ almost <em>never</em> holds when $w$ only has 3 ones! Exhaustively scoring all <strong>32,768 candidate words in 0.9 seconds</strong> uncovered brand-new sparse funnel and bridge states—culminating in <strong>State 23</strong> (seeded by a single 3-bit word, <code>37 = 000000000100101</code>), which exploded into <strong>429 outgoing words</strong> and vaulted to the <strong>#4 highest Perron weight in the entire automaton!</strong>
+        </p>
+      </div>
+
+      <div class="try-prompt">
+        <strong>Try this:</strong> First toggle <strong>Conservative ($R_{\max} \to R_{\max}$)</strong> vs. <strong>Exact Asymmetric ($R \to R_{\max}$)</strong> to watch all 115 free words unlock on the existing 21 states. Then click <strong>Breakthrough B: Low-Popcount Secret</strong> and hover across bit weights <code>0..15</code> to see the dramatic separation between the dense core and the sparse bottleneck zone!
+      </div>
+
+      <div class="stage-card">
+        <div class="stage-canvas-wrap">
+          <canvas id="canvas-breakthroughs" height="390"></canvas>
+        </div>
+        <div class="control-bar">
+          <div class="pill-group">
+            <button id="btn-ch4-gap" class="pill purple active" data-mode="gap">Breakthrough A: R vs. R_max Gap</button>
+            <button id="btn-ch4-pop" class="pill" data-mode="pop">Breakthrough B: Low-Popcount Secret</button>
+            <button id="btn-ch4-rule" class="pill green active">Rule: Exact Asymmetric R → R_max (+115 words!)</button>
+          </div>
+          <div id="readout-ch4" class="readout">Loading...</div>
+        </div>
+      </div>
+
+      <details class="pause-ponder">
+        <summary>Pause and ponder: When we add a brand-new state using a 3-bit seed word, why did screening with (R, R_max) unlock 300× more gain than (R_max, R_max)?</summary>
+        <div class="ponder-body">
+          <p>
+            When a brand-new state $s_{\text{new}}$ is born with one sparse 3-bit edge, it barely interacts with the dense 9-bit core—so $s_{\text{new}}$ enters very few triples inside the reachable set <span class="c-green">$R$</span>!
+          </p>
+          <p>
+            If you screen its outgoing edges against all of $R_{\max}$, dozens of <em>unreachable</em> ghost triples choke off its connections to <code>0</code>, <code>1</code>, and <code>3</code>. Screening strictly against the tiny reachable footprint <span class="c-green">$R$</span> (and verifying exact forward-BFS soundness after every CP-SAT batch!) let States 21–25 erupt with <strong>+1,198 extra words</strong> and form a brand-new multi-hop superhighway <code>0 → 3 → 22 → 23 → {0, 1}</code>!
+          </p>
+        </div>
+      </details>
+
+      <details class="math-drawer">
+        <summary>For the curious: why sparse 3-bit words dodge dense 9-bit core conflicts</summary>
+        <div class="equation-box">
+          $$ \text{compat}(\textcolor{#5CD0B3}{w}, \textcolor{#58C4DD}{w_2}, \textcolor{#58C4DD}{w_3}) \;\Longleftrightarrow\; (\textcolor{#58C4DD}{w_2} \mathbin{\&} \textcolor{#58C4DD}{w_3}) \subseteq \textcolor{#5CD0B3}{w} \subseteq \overline{\textcolor{#58C4DD}{w_2} \oplus \textcolor{#58C4DD}{w_3}} $$
+        </div>
+        <ul class="eq-legend">
+          <li><span class="c-blue">$w_2, w_3$</span> — two typical core words with 9–10 ones out of 15; their intersection $w_2 \mathbin{\&} w_3$ typically has 5–7 ones.</li>
+          <li><span class="c-teal">$w$</span> — a sparse bottleneck word with only 3 ones (e.g., <code>37 = 000000000100101</code>): a 5-bit intersection can <em>never</em> fit inside a 3-bit word!</li>
+        </ul>
+      </details>
+
+      <p class="bridge-q">
+        Those two discoveries didn't just nudge the record by a few words—they added five entire states and over 1,300 words. Ready to x-ray the real 26-state machine side-by-side against the old 21-state world record?
+      </p>
+    </section>
+
+    <!-- ================================================================
+         CHAPTER 5: LIVE 26-STATE AUTOMATON X-RAY EXPLORER
+         ================================================================ -->
+    <section id="ch5" class="chapter">
+      <div class="prose">
+        <div class="kicker green">Chapter 5 · Trophy #2 Live X-Ray (1.571689854470080128)</div>
+        <h2>Inside Our 26-State Champion vs. the 21-State Record</h2>
+        <p>
+          Every node, edge, Perron eigenvector, and 15-bit binary strip below is rendered live from the verified JSON certificates of <strong><code>Tir2026-49a-v2</code></strong> (21 states, 146 edges, 7,292 words) and our new <strong>Trophy #2 champion</strong> (26 states, 218 edges, 8,605 words).
+        </p>
+        <p>
+          Notice how our five new states (<span class="c-green">States 21–25</span> on the right crescent) are not isolated dead ends—they interlock into cascading multi-hop bridges. State <code>22</code> pulls traffic out of the classic hub <code>3</code> and feeds our star popcount-3 discovery <strong>State <code>23</code></strong> (whose right-eigenvector $v_{23} = 0.2457$ is the 4th strongest in the entire machine, firing 151 words straight back into state <code>0</code> and 63 into state <code>1</code>!), while State <code>24</code> pours 318 words into <code>23</code> and State <code>25</code> bridges 255 words through hub <code>2</code>.
+        </p>
+      </div>
+
+      <div class="try-prompt">
+        <strong>Try this:</strong> <strong>Click any numbered state</strong> (try <code>23</code>, <code>22</code>, <code>25</code>, <code>3</code>, or <code>8</code>!) to inspect its exact real Perron weights and 15-bit binary words. Toggle <strong>New Superhighway</strong> to watch the animated pulse ride <code>0 → 3 → 22 → 23 → {0, 1}</code>, or scrub the <strong>Milestone Replay</strong> slider from the old 21-state record step-by-step to our 26-state finale!
+      </div>
+
+      <div class="stage-card">
+        <div class="stage-canvas-wrap">
+          <canvas id="canvas-live-automaton" height="440"></canvas>
+        </div>
+        <div class="control-bar">
+          <div class="pill-group">
+            <button id="btn-ch5-base" class="pill" data-mode="base">Existing Record (21 States)</button>
+            <button id="btn-ch5-ours" class="pill" data-mode="ours">Our Record (26 States)</button>
+            <button id="btn-ch5-diff" class="pill green active" data-mode="diff">Diff Spotlight (+5 States, +1,313 w)</button>
+            <button id="btn-ch5-highway" class="pill gold" data-mode="highway">New Superhighway</button>
+          </div>
+          <div class="slider-wrap">
+            <span>Milestone:</span>
+            <input id="slider-ch5-step" type="range" min="0" max="5" step="1" value="5" />
+            <span id="val-ch5-step" class="readout">+State 25 (Final)</span>
+          </div>
+          <div id="readout-ch5" class="readout">Loading...</div>
+        </div>
+        <div class="inspector-strip">
+          <div class="insp-col">
+            <strong>Selected State</strong>
+            <div id="insp-state-title" class="insp-val">State 23 (NEW!)</div>
+            <div id="insp-state-role" style="margin-top:4px; font-size:12px;">Loading...</div>
+          </div>
+          <div class="insp-col">
+            <strong>Exact Perron Weights (Traffic u / Value v)</strong>
+            <div id="insp-state-ev" class="insp-val">—</div>
+            <div id="insp-state-io" class="insp-val" style="margin-top:4px;">—</div>
+          </div>
+          <div class="insp-col">
+            <strong>Real Neighbor Edges (Word Counts)</strong>
+            <div id="insp-state-edges" class="insp-val" style="font-size:11.5px; line-height:1.5;">—</div>
+          </div>
+        </div>
+      </div>
+
+      <p class="bridge-q">
+        A machine with 26 states, 218 edges, and 8,605 words is far too complex to trust a floating-point eigenvalue or a heuristic solver. How can a skeptic verify—in 5 seconds with zero external libraries—that not a single hidden 3-sunflower or rounding error sneaked into either trophy?
+      </p>
+    </section>
+
+    <!-- ================================================================
+         CHAPTER 6: ZERO-TRUST VERIFIER LAB & TWO-TROPHY SCOREBOARD
+         ================================================================ -->
+    <section id="ch6" class="chapter">
+      <div class="prose">
+        <div class="kicker teal">Chapter 6 · Zero-Trust Verification &amp; Honest Scoreboard</div>
+        <h2>Don't Trust the Search Engine—Trust Pure Integer Arithmetic</h2>
+        <p>
+          In computer-assisted mathematics, a floating-point eigenvalue of <code>1.571689854470</code> proves nothing on its own: a single dropped edge, a tiny rounding error, or a single sneaky path into <code>(0, 1, 1)</code> would invalidate the entire record.
+        </p>
+        <p>
+          So we built <strong>two tiny, standalone, zero-dependency pure-Python verifiers</strong> (<code>verify_erasure_cert.py</code> and <code>verify_automaton.py</code>). They ignore every claim made by our optimizer, use <strong>zero floating-point math</strong> in any proof check, recompute the exact reachable set $R$ from scratch using flat binary tries (checking all <code>359,183</code> edge triples on Trophy #2!), and certify the eigenvalue strictly via <strong>exact big-integer Collatz–Wielandt inequalities</strong>. We then attacked both verifiers with <strong>16 planted adversarial cheats</strong>—and all 16 were caught red-handed!
+        </p>
+      </div>
+
+      <div class="try-prompt">
+        <strong>Try this:</strong> Click any of the 5 adversarial cheats below to attack our standalone verifier pipeline and watch exactly which pure-integer gate slams the door shut!
+      </div>
+
+      <div class="stage-card">
+        <div class="stage-canvas-wrap">
+          <canvas id="canvas-verifier-lab" height="345"></canvas>
+        </div>
+        <div class="control-bar">
+          <div class="pill-group">
+            <button id="btn-ch6-honest" class="pill green active" data-mode="honest">Honest Certificates (Both Trophies)</button>
+            <button id="btn-ch6-sf" class="pill red" data-mode="sf">Cheat: Plant 3-Sunflower</button>
+            <button id="btn-ch6-sperner" class="pill red" data-mode="sperner">Cheat: Break Antichain</button>
+            <button id="btn-ch6-disjoint" class="pill red" data-mode="disjoint">Cheat: Disjoint Leaves</button>
+            <button id="btn-ch6-011" class="pill red" data-mode="011">Cheat: Reach (0,1,1)</button>
+            <button id="btn-ch6-eigen" class="pill red" data-mode="eigen">Cheat: Inflate Eigenvalue P</button>
+          </div>
+          <div id="readout-ch6" class="readout">Loading...</div>
+        </div>
+      </div>
+
+      <div class="prose">
+        <h3>The Two Trophies, Side by Side</h3>
+        <p>
+          Both certificates solve the exact same Constant 49a problem, and both pass zero-trust pure-integer verification—but they represent <strong>two genuinely different kinds of scientific victory</strong>:
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="scoreboard">
+          <thead>
+            <tr>
+              <th>Certificate / Benchmark</th>
+              <th>Exact Proven Lower Bound</th>
+              <th>Architecture &amp; Size</th>
+              <th>Provenance &amp; Role</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>code.md</code> Target (<code>GuptaC492026</code>)</td>
+              <td class="mono">1.570593862443117</td>
+              <td>2-state DEGKM chain</td>
+              <td>Standing workspace record to beat</td>
+            </tr>
+            <tr>
+              <td>Ali Uyar (<code>UyaC492026</code>, Dec 15, 2026)</td>
+              <td class="mono">1.57073277</td>
+              <td>2-state weighted erasure (Lean 4)</td>
+              <td>Previous strongest 2-state erasure bound</td>
+            </tr>
+            <tr class="row-t1">
+              <td><strong class="c-gold">Trophy #1 — Clean-Room Blow-Up Erasure</strong></td>
+              <td class="mono c-gold">157075037 / 10⁸<br/>(1.57075037)</td>
+              <td>8-bit hub (27) + 2×11-bit Hadamard (121) + 12-bit Paley Hadamard (187), $M=61$</td>
+              <td><strong>100% clean-room from scratch</strong> (zero external word lists). Proves our swarm can independently beat <code>code.md</code>, Kawane, and Ali Uyar.</td>
+            </tr>
+            <tr>
+              <td><code>Tir2026-49a-v2</code> (Dec 19, 2026)</td>
+              <td class="mono c-blue">1571689807218387522 / 10¹⁸</td>
+              <td>21 states, 146 edges, 7,292 15-bit words ($|R|=587$)</td>
+              <td>Live world record on <code>teorth/optimizationproblems</code> Entry 49a</td>
+            </tr>
+            <tr class="row-t2">
+              <td><strong class="c-green">Trophy #2 — 26-State Multi-Hop Automaton</strong></td>
+              <td class="mono c-green">1571689854470080128 / 10¹⁸<br/>(1.571689854470080128)</td>
+              <td><strong>26 states, 218 edges, 8,605 15-bit words</strong> ($|R|=980$, 359,183 edge triples checked)</td>
+              <td><strong>NEW LIVE WORLD RECORD</strong> (<code>+4.725×10⁻⁸</code> over <code>Tir2026-49a-v2</code>). Extends public Kirschenman–Du–Tiruviluamala lineage with full attribution.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="honesty-box">
+        <h3>Honest Science: Where Our Approaches Hit Real Walls</h3>
+        <p style="margin:0;">
+          Good science celebrates what <em>didn't</em> work alongside what did. Three real limitations emerged directly from our experiments:
+        </p>
+        <ul>
+          <li><strong>Why we couldn't stack Trophy #1 on top of Trophy #2:</strong> We tested applying Blow-Up Weighted Erasure directly to the 15-bit automaton! Unfortunately, its 2,330 unique words contain <code>5,884</code> disjoint pairs. Pruning just 131 low-weight words to make them 100% pairwise intersecting costs <code>−0.00259</code> in rate (dropping <code>1.57169 → 1.56910</code>), dwarfing the 15-bit erasure boost (<code>+0.000056</code>). Cleanly falsified!</li>
+          <li><strong>The dense <code>{0, 1}</code> core is locally saturated:</strong> Our global cross-edge surgical blocker-swap engine searched across the top 160 edges for cheap words to drop in exchange for a single new word inside <code>(0→0, 0→1, 1→0, 1→1)</code> and found <strong>0 improving swaps</strong>. Big future leaps above <code>1.5717</code> will likely require either larger bit-widths ($b = 16, 17$) or re-synthesizing the <code>{0, 1}</code> core jointly with new auxiliary hubs.</li>
+          <li><strong>Clear provenance:</strong> Trophy #1 is 100% clean-room from scratch; Trophy #2 builds directly upon the collaborative public lineage <code>[KirC492026b] → [DuC492026b] → [NW2026-49a] → [GuptaC492026b] → [ArifuddinC492026] → [Tir2026-49a-v2]</code>, matching the open attribution standard of <code>teorth/optimizationproblems</code>.</li>
+        </ul>
+      </div>
+
+      <details class="math-drawer">
+        <summary>For the curious: exact pure-integer Collatz–Wielandt certificate conditions verified on Trophy #2</summary>
+        <div class="equation-box">
+          $$ \textcolor{#F0AC5F}{P}\,\textcolor{#58C4DD}{v}_i \;\le\; \textcolor{#F0AC5F}{Q}\,(\textcolor{#58C4DD}{M}\textcolor{#58C4DD}{v})_i, \qquad \textcolor{#58C4DD}{v}_i \;\le\; \textcolor{#5CD0B3}{D}\,(\textcolor{#58C4DD}{M}^{K_0}\mathbf{1}_{\{0,1\}})_i, \qquad \textcolor{#83C167}{\text{num}}^{15}\,\textcolor{#F0AC5F}{Q} \;<\; \textcolor{#F0AC5F}{P}\,\textcolor{#83C167}{\text{den}}^{15} $$
+        </div>
+        <ul class="eq-legend">
+          <li><span class="c-blue">$v_i > 0$</span> — exact positive 24-digit integer Perron sub-eigenvector across all 26 states.</li>
+          <li><span class="c-gold">$P / Q$</span> — exact rational lower bound on $\rho(M)$ ($\ge 882.069379272332265356576439$).</li>
+          <li><span class="c-teal">$D, K_0$</span> — guarantees every state reaches the terminal boundary $\{0, 1\}$ in at most $K_0$ steps, so the lower bound applies to genuine finite walks of every length $L$.</li>
+          <li><span class="c-green">$\text{num}/\text{den}$</span> — exact certified capacity lower bound <code>1571689854470080128 / 10¹⁸</code>.</li>
+        </ul>
+      </details>
+
+      <footer class="essay-footer">
+        <strong>Author &amp; Verified Artifacts:</strong> Felix Kamieth (<a href="https://github.com/brainsandmolecules/sunflower-c49a" style="color: var(--blue);">@brainsandmolecules/sunflower-c49a</a>)<br/>
+        Trophy #1: <code>trophy1_erasure/best_erasure_cert.json</code> (SHA-256 <code>93b6b89f...bc13</code>) · Verifier: <code>verify_erasure_cert.py</code><br/>
+        Trophy #2: <code>trophy2_automaton/best_automaton_cert.json</code> (SHA-256 <code>b61b86a2...577f</code>) · Verifier: <code>verify_automaton.py</code><br/>
+        All curves, popcount histograms, state graphs, and eigenvectors are exported directly from verified certificates with zero fabricated numbers.
+      </footer>
+    </section>
+
+  </main>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
