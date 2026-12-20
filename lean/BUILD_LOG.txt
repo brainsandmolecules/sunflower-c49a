@@ -1,0 +1,33 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, Release)
+Mathlib rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Date: 2026-12-20
+
+Base modules:
+  Built C49a.Defs (33s)
+  Built C49a.Gluing (5.1s)
+  Built C49a.Trie15 (4.7s)
+  Built C49a.Automaton (4.8s)
+  Built C49a.Data (26s)
+  Built C49a.CheckBase (8.0s)
+
+128 pure-kernel (`decide +kernel`) shards across 16 files (4-parallel waves):
+  Built C49a.Check1..C49a.Check4 (4/16 files passed)
+  Built C49a.Check5 (250s), C49a.Check6 (291s), C49a.Check7 (292s), C49a.Check0 (310s)
+  Built C49a.Check9 (215s), C49a.Check11 (215s), C49a.Check8 (216s), C49a.Check10 (244s)
+  Built C49a.Check12 (230s), C49a.Check14 (231s), C49a.Check15 (244s), C49a.Check13 (244s)
+
+Final proof & axiom audit:
+  Built C49a.Proof (11s)
+  Built Solution (2.4s)
+  Built AxiomAudit (2.4s)
+  Build completed successfully (4211 jobs).
+
+Axiom & theorem check (`lake env lean AxiomAudit.lean` + `#check`/`#print`):
+  C49aSunflower.c49a_sunflower_lower_bound : C49aSunflower.recordBound < C49aSunflower.sunflowerCapacity ∧
+    ∀ᶠ (n : ℕ) in Filter.atTop, C49aSunflower.recordBound ^ n < ↑(C49aSunflower.maxSunflowerFree n)
+  def C49aSunflower.recordBound : ℝ :=
+  1571689854470080128 / 10 ^ 18
+  'C49aSunflower.c49a_sunflower_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PASS: all 25 .lean modules compile with 0 errors, 0 warnings, 0 sorry/admit/axiom/unsafe/native_decide;
+AxiomAudit.lean #guard_msgs locks axioms of C49aSunflower.c49a_sunflower_lower_bound to [propext, Classical.choice, Quot.sound].

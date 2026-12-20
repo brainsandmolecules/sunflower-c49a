@@ -7,7 +7,7 @@ authors:
     given-names: "Felix"
     alias: "brainsandmolecules"
 date-released: "2026-12-20"
-version: "1.0.0"
+version: "1.1.0"
 license: MIT
 repository-code: "https://github.com/brainsandmolecules/sunflower-c49a"
 keywords:

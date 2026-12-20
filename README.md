@@ -12,9 +12,11 @@ This repository contains **two standalone, zero-trust, exact-arithmetic verified
 
 ---
 
-## Instant Zero-Trust Verification (Python 3.10+ stdlib only, ~5 seconds total)
+## Instant Zero-Trust Verification (Python 3 stdlib ~5s + Lean 4.36.0 Kernel Proof)
 
-Both standalone verifiers use **only the Python standard library** and **zero floating-point math** in any proof inequality:
+1. **Lean 4.36.0 Kernel Proof (`lean/`, CC BY-NC-SA 4.0):**
+   Proves `C49aSunflower.c49a_sunflower_lower_bound` (`C49aSunflower.recordBound := 1571689854470080128 / 10 ^ 18 < sunflowerCapacity` and `∀ᶠ n, recordBound ^ n < maxSunflowerFree n`) completely inside the Lean 4.36.0 kernel (`decide +kernel` across 128 shards in `C49a/Check0..Check15`, zero `sorry`, zero `native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` only, enforced by `#guard_msgs` in `lean/AxiomAudit.lean`). See [`lean/README.md`](lean/README.md) and [`lean/BUILD_LOG.txt`](lean/BUILD_LOG.txt).
+2. **Standalone Pure-Integer Python 3 stdlib Verifiers (zero external dependencies):**
 
 ```bash
 # 1. Verify Trophy #2 (26-state 15-bit automaton: > 1.571689854470080128)
@@ -48,6 +50,8 @@ python tests/test_verify_all.py
 | `trophy1_erasure/best_erasure_cert.json` | `93b6b89f11dd45cc8f00de0c1d2c946d4083423f58a00bbd2afcd151b409bc13` | `c46a480000b3a5911d264334d8da939210078a507a9ea17faf79f2f0603867a4` |
 | `trophy2_automaton/verify_automaton.py` | `fa1465798894320d45a6132b2242b967bbecf56ee04309715893e443ea3748e2` | — |
 | `trophy1_erasure/verify_erasure_cert.py` | `78ac9c48630ad2f6d0e51af3e5e1215c3e01e9d6ca8fbd093e020bc42518b713` | — |
+| `lean/C49a/Data.lean` | `89afff95f24732c6e781f9f1835b568c57e5034587b0fc2a110b0f8bf4fc16a5` | — |
+| `lean/C49a/Proof.lean` | `e450d7c9535dc58dbdb26d8037510be5b03884efdbf361c406882db8d9ff6676` | — |
 
 ---
 
