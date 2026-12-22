@@ -1,0 +1,49 @@
+=== v2/verify_automaton_v2.py (-O --controls) ec=0 ===
+{
+  "VALID": true,
+  "bits": 15,
+  "num_states": 44,
+  "num_edges": 563,
+  "total_words": 18846,
+  "reachable_sorted_triples": 4873,
+  "reachable_ordered_triples": 26507,
+  "edge_triples_checked": 7199531,
+  "K0": 3,
+  "min_M_K0_finish": 90,
+  "P": "882071504525995427459103810",
+  "Q": "1000000000000000000000000",
+  "D": "2190370304719960",
+  "bound_exact": "1571690106924587929/1000000000000000000",
+  "BEATS_TIR_V2": true,
+  "BEATS_KAMIETH_V1": true,
+  "BEATS_TIR_V3": true,
+  "canonical_sha256": "f8d4daba179f982c7982d6c1d3c2ff063ae1c3c843bcbc94d376833e6bc8bfc4",
+  "elapsed_ms": 79530,
+  "file_sha256": "5f7c3fa1009946d862010f02e06d6382078b543ea9b1f8afb5c226f6e8242d74",
+  "negative_controls_rejected": "8/8"
+}
+=== trophy2_automaton/verify_automaton.py ec=0 ===
+{
+  "VALID": true,
+  "bits": 15,
+  "num_states": 44,
+  "num_edges": 563,
+  "total_words": 18846,
+  "reachable_sorted_triples": 4873,
+  "edge_triples_checked": 7199531,
+  "bound_exact": "1571690106924587929/1000000000000000000",
+  "bound_float": 1.5716901069245879,
+  "BEATS_CODE": true,
+  "BEATS_UYAR": true,
+  "BEATS_TAO_LIVE": true,
+  "sha256": "f8d4daba179f982c7982d6c1d3c2ff063ae1c3c843bcbc94d376833e6bc8bfc4",
+  "rho_lb_50dps": "882.07150452599542745910381",
+  "rate_lb_50dps": "1.571690106924587929919305974439409271010180130869"
+}
+=== tests/test_verify_all.py ec=0 ===
+PASS: test_trophy1_clean_room_erasure_certificate
+PASS: test_trophy1_rejects_8_adversarial_controls
+PASS: test_trophy2_rejects_8_adversarial_controls
+PASS: test_trophy2_world_record_automaton_certificate
+
+ALL 4 VERIFICATION SUITES PASSED (BOTH TROPHIES VALID + 16/16 ADVERSARIAL CONTROLS REJECTED).

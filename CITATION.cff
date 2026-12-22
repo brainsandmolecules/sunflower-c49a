@@ -1,13 +1,13 @@
 cff-version: 1.2.0
 message: "If you use these Constant 49a lower-bound certificates or verifiers, please cite this archive."
-title: "Verified Lower-Bound Certificates for Erdős–Szemerédi 3-Sunflower-Free Capacity (Constant 49a): 26-State 15-Bit Automaton (> 1.571689854470080128) and Clean-Room Blow-Up Weighted Erasure (> 1.57075037)"
+title: "Verified Lower-Bound Certificates for Erdős–Szemerédi 3-Sunflower-Free Capacity (Constant 49a): 44-State 15-Bit Automaton (> 1.571690106924587929), 26-State 15-Bit Automaton (> 1.571689854470080128), and Clean-Room Blow-Up Weighted Erasure (> 1.57075037)"
 type: software
 authors:
   - family-names: "Kamieth"
     given-names: "Felix"
     alias: "brainsandmolecules"
-date-released: "2026-12-20"
-version: "1.1.0"
+date-released: "2026-12-22"
+version: "2.0.0"
 license: MIT
 repository-code: "https://github.com/brainsandmolecules/sunflower-c49a"
 keywords:
